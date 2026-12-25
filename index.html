@@ -441,8 +441,10 @@
 
         .memories-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: clamp(10px, 2vw, 18px);
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: clamp(4px, 1vw, 9px);
+            max-width: 600px;
+            margin: 0 auto;
         }
 
         .memory-item {
@@ -950,9 +952,31 @@
             pointer-events: auto;
         }
 
+        .memory-item.big { border-radius: 20px; }
+        .memory-item.empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px dashed rgba(217, 56, 72, 0.4);
+            color: rgba(217, 56, 72, 0.5);
+            cursor: default;
+        }
+        .memory-item.empty:hover { transform: none; }
+
+        .lightbox { flex-direction: column; gap: 14px; }
+        .lightbox-caption {
+            max-width: 90vw;
+            text-align: center;
+            color: #fff5f7;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
         .lightbox img {
             max-width: 90vw;
-            max-height: 82vh;
+            max-height: 76vh;
             border-radius: 18px;
             box-shadow: 0 25px 60px rgba(0,0,0,0.5);
             transform: scale(0.92);
@@ -984,9 +1008,10 @@
             .hero-heading {
                 font-size: clamp(2.35rem, 10vw, 3.1rem);
             }
-            .memories-grid {
-                gap: 8px;
-            }
+            .story-container { padding-left: 12px; padding-right: 12px; }
+            .memories-card { padding-left: 12px; padding-right: 12px; }
+            .memories-grid { gap: 4px; }
+            .memory-item.empty { font-size: 0.8rem; }
             .memory-item {
                 border-radius: 10px;
             }
@@ -1076,47 +1101,10 @@
 
         <!-- Memories & Wishes Cards -->
         <section class="story-container" id="story-content">
-            <!-- 3x3 Beautiful Memories Grid -->
+            <!-- Ảnh kỷ niệm xếp hình trái tim -->
             <div class="memories-card">
                 <h3 class="memories-title">Những Khoảnh Khắc Đẹp 🥰</h3>
-                <div class="memories-grid" id="memories-grid">
-                    <div class="memory-item" data-caption="Nàng thơ">
-                        <img src="assets/1.jpg" alt="Memory 1" decoding="async">
-                        <div class="memory-overlay">Ánh mắt làm tim tan chảy</div>
-                    </div>
-                    <div class="memory-item" data-caption="Bữa tiệc sinh nhật ngọt ngào">
-                        <img src="assets/2.jpg" alt="Memory 2" decoding="async">
-                        <div class="memory-overlay">Nụ cười bên bánh kem xinh</div>
-                    </div>
-                    <div class="memory-item" data-caption="Tóc Tết đáng yêu">
-                        <img src="assets/3.jpg" alt="Memory 3" decoding="async">
-                        <div class="memory-overlay">Góc nghiêng tươi sáng, rạng rỡ</div>
-                    </div>
-                    <div class="memory-item" data-caption="Dịu giản bên cạnh bức tranh xanh">
-                        <img src="assets/4.jpg" alt="Memory 4" decoding="async">
-                        <div class="memory-overlay">Thanh lịch giữa sản phẩm gốm cổ</div>
-                    </div>
-                    <div class="memory-item" data-caption="hoa hồng phấn">
-                        <img src="assets/5.jpg" alt="Memory 5" decoding="async">
-                        <div class="memory-overlay">Ngọt ngào bên đóa hồng nhỏ</div>
-                    </div>
-                    <div class="memory-item" data-caption="Năng lượng tích cực">
-                        <img src="assets/6.jpg" alt="Memory 6" decoding="async">
-                        <div class="memory-overlay">Lúc nào cũng vui tươi, rạng rỡ</div>
-                    </div>
-                    <div class="memory-item" data-caption="Ánh nhìn êm dịu">
-                        <img src="assets/7.jpg" alt="Memory 7" decoding="async">
-                        <div class="memory-overlay">Nét đẹp nhẹ nhàng nhẹ nhàng, cuốn hút</div>
-                    </div>
-                    <div class="memory-item" data-caption="Áo dài x rực rỡ">
-                        <img src="assets/8.jpg" alt="Memory 8" decoding="async">
-                        <div class="memory-overlay">ĐẶC MẬT bên hoa tươi</div>
-                    </div>
-                    <div class="memory-item" data-caption="Ánh vàng ấm áp">
-                        <img src="assets/9.jpg" alt="Memory 9" decoding="async">
-                        <div class="memory-overlay">Lấp đầy như một chuỗi ánh sáng</div>
-                    </div>
-                </div>
+                <div class="memories-grid" id="memories-grid"></div>
             </div>
 
             <!-- Heartfelt Letter Card -->
@@ -1193,6 +1181,7 @@
     <!-- Photo Lightbox -->
     <div class="lightbox" id="lightbox">
         <img id="lightbox-img" src="" alt="Preview">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
     </div>
 
     <script>
@@ -2797,14 +2786,87 @@
         // Photo Grid Lightbox
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
 
-        document.querySelectorAll('.memory-item').forEach(item => {
-            item.addEventListener('click', () => {
-                const img = item.querySelector('img');
-                lightboxImg.src = img.src;
-                lightbox.classList.add('open');
-            });
-        });
+        /* ===== ẢNH HÌNH TRÁI TIM =====
+           Dòng đầu (1.jpg) là ảnh to ở giữa. Sửa chú thích ngay trong danh sách này.
+           Thêm ảnh: tải assets/10.jpg ... assets/16.jpg lên là tự hiện. */
+        const PHOTOS = [
+            'Ánh mắt làm tim tan chảy',                // 1.jpg
+            'Nụ cười bên bánh kem xinh',               // 2.jpg
+            'Góc nghiêng tươi sáng, rạng rỡ',          // 3.jpg
+            'Thanh lịch giữa sản phẩm gốm cổ',         // 4.jpg
+            'Ngọt ngào bên đóa hồng nhỏ',              // 5.jpg
+            'Lúc nào cũng vui tươi, rạng rỡ',          // 6.jpg
+            'Nét đẹp nhẹ nhàng, cuốn hút',             // 7.jpg
+            'ĐẶC MẬT bên hoa tươi',                    // 8.jpg
+            'Lấp đầy như một chuỗi ánh sáng',          // 9.jpg
+            '', '', '', '', '', '', ''                 // 10.jpg - 16.jpg
+        ].map((caption, i) => ({ src: `assets/${i + 1}.jpg`, caption }));
+
+        // [hàng, cột] của 15 ô nhỏ: viền trái tim đối xứng trên lưới 7 x 7
+        const HEART_CELLS = [
+            [1, 2], [1, 3], [1, 5], [1, 6],
+            [2, 1], [2, 7],
+            [3, 1], [3, 7],
+            [4, 1], [4, 7],
+            [5, 2], [5, 6],
+            [6, 3], [6, 5],
+            [7, 4]
+        ];
+
+        // 10 ô lấp bên trong trái tim
+        const INNER_CELLS = [
+            [2, 2], [2, 6],
+            [3, 2], [3, 6],
+            [4, 2], [4, 6],
+            [5, 3], [5, 4], [5, 5],
+            [6, 4]
+        ];
+
+        (function buildHeart() {
+            const grid = document.getElementById('memories-grid');
+            const cells = [...HEART_CELLS, ...INNER_CELLS];
+            const shuffle = list => {
+                for (let i = list.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [list[i], list[j]] = [list[j], list[i]];
+                }
+                return list;
+            };
+            // 25 ô: ảnh 2-16 đều xuất hiện, thêm 10 ảnh lặp; xáo đến khi 2 ảnh giống nhau không nằm sát nhau
+            let others;
+            for (let attempt = 0; attempt < 500; attempt++) {
+                const pool = PHOTOS.slice(1);
+                others = shuffle([...pool, ...shuffle([...pool]).slice(0, cells.length - pool.length)]);
+                const touching = others.some((photo, a) => cells.some((c, b) => b > a && others[b] === photo &&
+                    Math.abs(c[0] - cells[a][0]) <= 1 && Math.abs(c[1] - cells[a][1]) <= 1));
+                if (!touching) break;
+            }
+            const addTile = (photo, row, col, big) => {
+                const tile = document.createElement('div');
+                tile.className = big ? 'memory-item big' : 'memory-item';
+                tile.style.gridArea = big ? `${row} / ${col} / span 3 / span 3` : `${row} / ${col}`;
+                const img = new Image();
+                img.alt = photo.caption || 'Ảnh kỷ niệm';
+                img.decoding = 'async';
+                img.onerror = () => { // chưa có ảnh: để ô trống hình tim
+                    tile.classList.add('empty');
+                    tile.textContent = '♥';
+                };
+                img.src = photo.src;
+                tile.appendChild(img);
+                tile.addEventListener('click', () => {
+                    if (tile.classList.contains('empty')) return;
+                    lightboxImg.src = img.src;
+                    lightboxCaption.textContent = photo.caption;
+                    lightbox.classList.add('open');
+                });
+                grid.appendChild(tile);
+            };
+            addTile(PHOTOS[0], 2, 3, true);
+            cells.forEach(([row, col], i) => addTile(others[i], row, col, false));
+        })();
 
         lightbox.addEventListener('click', () => {
             lightbox.classList.remove('open');

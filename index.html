@@ -7,11 +7,10 @@
     <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Three.js & GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <!-- GSAP (defer: không chặn hiển thị trang) -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
     <style>
         :root {
@@ -106,7 +105,6 @@
             height: clamp(270px, 42vw, 410px);
             border-radius: 50%;
             background: radial-gradient(circle, rgba(244, 122, 146, 0.36) 0%, rgba(246, 158, 142, 0.18) 42%, rgba(246, 158, 142, 0) 72%);
-            filter: blur(18px);
             animation: haloPulse 2.4s ease-in-out infinite;
             pointer-events: none;
             z-index: 2;
@@ -328,6 +326,7 @@
             position: relative;
             width: 100%;
             height: 100vh;
+            height: 100svh;
             min-height: 640px;
             overflow: hidden;
             display: flex;
@@ -423,8 +422,6 @@
         /* Beautiful Memories 3x3 Card */
         .memories-card {
             background: var(--glass-bg);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--glass-border);
             border-radius: 26px;
             padding: clamp(24px, 4.5vw, 44px);
@@ -499,8 +496,6 @@
         /* Letter / Wishes Card */
         .letter-card {
             background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
             border: 1px solid #ffffff;
             border-radius: 28px;
             padding: clamp(32px, 5.5vw, 56px) clamp(24px, 5vw, 52px);
@@ -749,142 +744,6 @@
             box-shadow: 0 14px 28px rgba(217, 56, 72, 0.44);
         }
 
-        /* ================= SEQUENCE 6: FLOATING WISH LANTERNS & STARLIGHT FINALE ================= */
-        .wish-finale-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 88;
-            background: radial-gradient(circle at 50% 80%, #3a1525 0%, #1c0a14 55%, #0d0409 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            padding: 36px 20px 44px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .wish-finale-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        #lantern-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-
-        .finale-header {
-            position: relative;
-            z-index: 3;
-            text-align: center;
-            color: #fff5f7;
-            max-width: 560px;
-            pointer-events: none;
-            margin-top: 12px;
-        }
-
-        .finale-kicker {
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: #ffd166;
-            margin-bottom: 8px;
-        }
-
-        .finale-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.65rem, 4vw, 2.4rem);
-            font-weight: 800;
-            line-height: 1.2;
-            text-shadow: 0 6px 24px rgba(255, 107, 139, 0.45);
-            margin-bottom: 8px;
-        }
-
-        .finale-sub {
-            font-size: 0.9rem;
-            color: rgba(255, 228, 234, 0.82);
-        }
-
-        .finale-controls {
-            position: relative;
-            z-index: 3;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            max-width: 500px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 10px;
-            border-radius: 999px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-        }
-
-        .wish-input {
-            flex: 1;
-            min-width: 180px;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: #ffffff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.9rem;
-            padding: 8px 14px;
-        }
-
-        .wish-input::placeholder {
-            color: rgba(255, 230, 236, 0.55);
-        }
-
-        .release-lantern-btn {
-            background: linear-gradient(135deg, #ffb703 0%, #fb8500 100%);
-            color: #2b0d14;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            cursor: pointer;
-            box-shadow: 0 6px 18px rgba(251, 133, 0, 0.4);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .release-lantern-btn:hover {
-            transform: scale(1.04);
-            box-shadow: 0 10px 24px rgba(255, 183, 3, 0.55);
-        }
-
-        .close-finale-btn {
-            position: fixed;
-            top: 18px;
-            left: 22px;
-            z-index: 4;
-            background: rgba(255, 255, 255, 0.14);
-            backdrop-filter: blur(10px);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 8px 16px;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s ease;
-        }
-
-        .close-finale-btn:hover {
-            background: rgba(255, 255, 255, 0.26);
-        }
-
         /* ================= SECRET LETTER AFTER WISH SUBMISSION ================= */
         .secret-letter-prompt {
             position: fixed;
@@ -1027,30 +886,6 @@
             cursor: pointer;
         }
 
-        .wish-send-status {
-            position: fixed;
-            left: 50%;
-            bottom: 24px;
-            z-index: 99;
-            max-width: calc(100% - 32px);
-            padding: 11px 18px;
-            border: 1px solid rgba(255,255,255,.22);
-            border-radius: 999px;
-            color: #fff;
-            background: rgba(50, 18, 30, .92);
-            font-size: .85rem;
-            text-align: center;
-            opacity: 0;
-            pointer-events: none;
-            transform: translate(-50%, 12px);
-            transition: .25s ease;
-        }
-
-        .wish-send-status.active {
-            opacity: 1;
-            transform: translate(-50%, 0);
-        }
-
         /* Nút nổi góc màn hình để mở lại lá thư sau khi đã đọc */
         .reopen-letter-btn {
             position: fixed;
@@ -1163,6 +998,19 @@
                 font-size: 0.78rem;
             }
         }
+
+        /* Lớp phủ đang ẩn thì không bắt trình duyệt vẽ / làm mờ nền */
+        .gift-video-modal:not(.active), .gift-modal-backdrop:not(.open), 
+        .secret-letter-prompt:not(.active), .secret-letter-modal:not(.active), .lightbox:not(.open) {
+            visibility: hidden;
+        }
+        .gift-video-modal, .gift-modal-backdrop, 
+        .secret-letter-prompt, .secret-letter-modal, .lightbox {
+            transition: opacity 0.4s ease, visibility 0.4s;
+        }
+        @media (max-width: 640px) {
+            .top-nav-title, .music-toggle-btn, .scroll-pill { backdrop-filter: none; -webkit-backdrop-filter: none; }
+        }
     </style>
 </head>
 <body>
@@ -1174,7 +1022,6 @@
          ========================================================================= -->
     <audio id="bg-music" loop preload="auto">
         <source src="nhac.mp3" type="audio/mpeg">
-        <source src="nhac.ogg" type="audio/ogg">
     </audio>
 
     <!-- Nút đĩa than bật/tắt nhạc góc trên bên phải -->
@@ -1234,39 +1081,39 @@
                 <h3 class="memories-title">Những Khoảnh Khắc Đẹp 🥰</h3>
                 <div class="memories-grid" id="memories-grid">
                     <div class="memory-item" data-caption="Nàng thơ">
-                        <img src="assets/1.jpg" alt="Memory 1" loading="lazy">
+                        <img src="assets/1.jpg" alt="Memory 1" decoding="async">
                         <div class="memory-overlay">Ánh mắt làm tim tan chảy</div>
                     </div>
                     <div class="memory-item" data-caption="Bữa tiệc sinh nhật ngọt ngào">
-                        <img src="assets/2.jpg" alt="Memory 2" loading="lazy">
+                        <img src="assets/2.jpg" alt="Memory 2" decoding="async">
                         <div class="memory-overlay">Nụ cười bên bánh kem xinh</div>
                     </div>
                     <div class="memory-item" data-caption="Tóc Tết đáng yêu">
-                        <img src="assets/3.jpg" alt="Memory 3" loading="lazy">
+                        <img src="assets/3.jpg" alt="Memory 3" decoding="async">
                         <div class="memory-overlay">Góc nghiêng tươi sáng, rạng rỡ</div>
                     </div>
                     <div class="memory-item" data-caption="Dịu giản bên cạnh bức tranh xanh">
-                        <img src="assets/4.jpg" alt="Memory 4" loading="lazy">
+                        <img src="assets/4.jpg" alt="Memory 4" decoding="async">
                         <div class="memory-overlay">Thanh lịch giữa sản phẩm gốm cổ</div>
                     </div>
                     <div class="memory-item" data-caption="hoa hồng phấn">
-                        <img src="assets/5.jpg" alt="Memory 5" loading="lazy">
+                        <img src="assets/5.jpg" alt="Memory 5" decoding="async">
                         <div class="memory-overlay">Ngọt ngào bên đóa hồng nhỏ</div>
                     </div>
                     <div class="memory-item" data-caption="Năng lượng tích cực">
-                        <img src="assets/6.jpg" alt="Memory 6" loading="lazy">
+                        <img src="assets/6.jpg" alt="Memory 6" decoding="async">
                         <div class="memory-overlay">Lúc nào cũng vui tươi, rạng rỡ</div>
                     </div>
                     <div class="memory-item" data-caption="Ánh nhìn êm dịu">
-                        <img src="assets/7.jpg" alt="Memory 7" loading="lazy">
+                        <img src="assets/7.jpg" alt="Memory 7" decoding="async">
                         <div class="memory-overlay">Nét đẹp nhẹ nhàng nhẹ nhàng, cuốn hút</div>
                     </div>
                     <div class="memory-item" data-caption="Áo dài x rực rỡ">
-                        <img src="assets/8.jpg" alt="Memory 8" loading="lazy">
+                        <img src="assets/8.jpg" alt="Memory 8" decoding="async">
                         <div class="memory-overlay">ĐẶC MẬT bên hoa tươi</div>
                     </div>
                     <div class="memory-item" data-caption="Ánh vàng ấm áp">
-                        <img src="assets/9.jpg" alt="Memory 9" loading="lazy">
+                        <img src="assets/9.jpg" alt="Memory 9" decoding="async">
                         <div class="memory-overlay">Lấp đầy như một chuỗi ánh sáng</div>
                     </div>
                 </div>
@@ -1303,27 +1150,10 @@
         </div>
     </div>
 
-    <!-- ================= SEQUENCE 6: SKY OF WISH LANTERNS FINALE ================= -->
-    <div class="wish-finale-overlay" id="wish-finale-overlay">
-        <button class="close-finale-btn" id="close-finale-btn">← Quay lại thiệp</button>
-        <canvas id="lantern-canvas"></canvas>
-
-        <div class="finale-header">
-            <div class="finale-kicker">✦ Ước Một Điều Ước Sinh Nhật ✦</div>
-            <h2 class="finale-title">Bầu Trời Điều Ước Của Riêng Bạn</h2>
-            <p class="finale-sub">Chạm vào màn hình để bắn pháo hoa hoặc viết điều ước của bạn và thả đèn trời bay cao ✨</p>
-        </div>
-
-        <div class="finale-controls">
-            <input type="text" class="wish-input" id="wish-input" maxlength="42" placeholder="Viết điều ước tuổi mới của bạn...">
-            <button class="release-lantern-btn" id="release-lantern-btn">Thả Đèn Ước 💝</button>
-        </div>
-    </div>
-
     <!-- Video tự quay (tắt tiếng) phát trước khi hiện lá thư cuối -->
     <div class="gift-video-modal" id="gift-video-modal" aria-hidden="true">
         <div class="gift-video-box">
-            <video id="gift-video" playsinline muted preload="auto">
+            <video id="gift-video" playsinline muted preload="none">
                 <source src="assets/sinh_nhat.mp4" type="video/mp4">
             </video>
             <div class="gift-video-actions">
@@ -1332,7 +1162,7 @@
         </div>
     </div>
 
-    <!-- Bức thư bí mật xuất hiện sau khi thả đèn điều ước -->
+    <!-- Bức thư bí mật xuất hiện sau video -->
     <div class="secret-letter-prompt" id="secret-letter-prompt" aria-hidden="true">
         <div class="secret-letter-card">
             <button class="secret-envelope" id="open-secret-letter" aria-label="Mở phong thư">💌</button>
@@ -1353,7 +1183,6 @@
             <button class="secret-letter-close" id="close-secret-letter">Đóng lá thư</button>
         </article>
     </div>
-    <div class="wish-send-status" id="wish-send-status" role="status" aria-live="polite"></div>
 
     <!-- Nút icon góc màn hình để đọc lại lá thư sau khi đóng -->
     <button class="reopen-letter-btn" id="reopen-letter-btn" type="button" aria-label="Đọc lại lá thư">
@@ -1367,7 +1196,33 @@
     </div>
 
     <script>
+        function startApp() {
         gsap.registerPlugin(ScrollTrigger);
+
+        /* ===== Tiện ích hiệu năng ===== */
+        const LOW_END = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+        const MAX_DPR = LOW_END ? 1.25 : 2;
+        // Số "khung hình 60fps" đã trôi qua: tốc độ giống nhau trên màn 60/90/120Hz và máy yếu
+        function frameStep(state, now) {
+            const step = state.last ? Math.min(3, Math.max(0, (now - state.last) / 16.667)) : 1;
+            state.last = now;
+            return step;
+        }
+        // Vẽ sẵn chấm sáng một lần, rẻ hơn nhiều so với shadowBlur mỗi khung hình
+        const glowCache = {};
+        function glowSprite(color) {
+            if (glowCache[color]) return glowCache[color];
+            const c = document.createElement('canvas');
+            c.width = c.height = 48;
+            const g = c.getContext('2d');
+            g.fillStyle = color;
+            g.shadowColor = color;
+            g.shadowBlur = 12;
+            g.beginPath();
+            g.arc(24, 24, 10, 0, Math.PI * 2);
+            g.fill();
+            return (glowCache[color] = c);
+        }
 
         /* ============================================================================
            1. GLOSSY 3D-SHADED HEART (BEATING IN PLACE -> FALLING -> EXPLODING)
@@ -1391,15 +1246,9 @@
             canvas.height = size * dpr;
             ctx.scale(dpr, dpr);
 
-            function drawReferenceHeart(scale, offsetY, rot, alpha) {
-                ctx.clearRect(0, 0, size, size);
-                if (alpha <= 0) return;
-
+            function paintHeart(ctx) {
                 ctx.save();
-                ctx.translate(size / 2, size / 2 + offsetY);
-                ctx.rotate(rot);
-                ctx.scale(scale, scale);
-                ctx.globalAlpha = alpha;
+                ctx.translate(size / 2, size / 2);
 
                 const createHeartPath = () => {
                     ctx.beginPath();
@@ -1453,12 +1302,32 @@
                 ctx.restore();
             }
 
+            // Vẽ trái tim (gradient + đổ bóng) đúng 1 lần, sau đó chỉ dán lại ảnh
+            const heartImg = document.createElement('canvas');
+            heartImg.width = heartImg.height = size * dpr;
+            const heartCtx = heartImg.getContext('2d');
+            heartCtx.scale(dpr, dpr);
+            paintHeart(heartCtx);
+
+            function drawReferenceHeart(scale, offsetY, rot, alpha) {
+                ctx.clearRect(0, 0, size, size);
+                if (alpha <= 0) return;
+                ctx.save();
+                ctx.translate(size / 2, size / 2 + offsetY);
+                ctx.rotate(rot);
+                ctx.scale(scale, scale);
+                ctx.globalAlpha = alpha;
+                ctx.drawImage(heartImg, -size / 2, -size / 2, size, size);
+                ctx.restore();
+            }
+
             let t = 0;
-            function animateHeart() {
+            const clock = {};
+            function animateHeart(now = 0) {
                 if (!introUnlocked) {
                     requestAnimationFrame(animateHeart);
                 }
-                t += 0.045;
+                t += 0.045 * (now ? frameStep(clock, now) : 0);
                 if (!heartHitFallTriggered) {
                     const pulse = Math.pow(Math.sin(t), 2) * 0.075 + Math.pow(Math.sin(t + 0.55), 4) * 0.035;
                     heartAnimState.beatScale = 0.96 + pulse;
@@ -1475,68 +1344,38 @@
 
         function initAmbient3DParticles() {
             const canvas = document.getElementById('three-bg-canvas');
-            if (!canvas || typeof THREE === 'undefined') return;
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.z = 12;
-
-            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-            const count = 100;
-            const geometry = new THREE.BufferGeometry();
-            const positions = new Float32Array(count * 3);
-            const speeds = new Float32Array(count);
-
-            for (let i = 0; i < count; i++) {
-                positions[i * 3] = (Math.random() - 0.5) * 24;
-                positions[i * 3 + 1] = (Math.random() - 0.5) * 18;
-                positions[i * 3 + 2] = (Math.random() - 0.5) * 12;
-                speeds[i] = 0.01 + Math.random() * 0.025;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let W, H;
+            function resize() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
             }
+            resize();
+            window.addEventListener('resize', resize);
 
-            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const dot = glowSprite('rgba(235, 87, 114, 0.75)');
+            const dots = Array.from({ length: LOW_END ? 24 : 50 }, () => ({
+                x: Math.random(), y: Math.random(),
+                size: 6 + Math.random() * 16,
+                speed: 0.0005 + Math.random() * 0.0012
+            }));
 
-            const pCanvas = document.createElement('canvas');
-            pCanvas.width = 32;
-            pCanvas.height = 32;
-            const pCtx = pCanvas.getContext('2d');
-            const grad = pCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
-            grad.addColorStop(0, 'rgba(235, 87, 114, 0.9)');
-            grad.addColorStop(1, 'rgba(235, 87, 114, 0)');
-            pCtx.fillStyle = grad;
-            pCtx.fillRect(0, 0, 32, 32);
-
-            const material = new THREE.PointsMaterial({
-                size: 0.45,
-                map: new THREE.CanvasTexture(pCanvas),
-                transparent: true,
-                blending: THREE.AdditiveBlending,
-                depthWrite: false
-            });
-
-            const points = new THREE.Points(geometry, material);
-            scene.add(points);
-
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            });
-
-            function animateBg() {
+            const clock = {};
+            function animateBg(now) {
                 requestAnimationFrame(animateBg);
-                const arr = points.geometry.attributes.position.array;
-                for (let i = 0; i < count; i++) {
-                    arr[i * 3 + 1] += speeds[i];
-                    if (arr[i * 3 + 1] > 9) arr[i * 3 + 1] = -9;
+                if (!introUnlocked) return;                 // bị màn mở đầu che, khỏi vẽ
+                if (clock.last && now - clock.last < 30) return; // ~30fps là đủ cho hạt trôi chậm
+                const step = frameStep(clock, now);
+                ctx.clearRect(0, 0, W, H);
+                ctx.globalAlpha = 0.55;
+                for (const d of dots) {
+                    d.y -= d.speed * step;
+                    if (d.y < -0.05) d.y = 1.05;
+                    ctx.drawImage(dot, d.x * W, d.y * H, d.size, d.size);
                 }
-                points.geometry.attributes.position.needsUpdate = true;
-                points.rotation.y += 0.0008;
-                renderer.render(scene, camera);
             }
-            animateBg();
+            requestAnimationFrame(animateBg);
         }
 
         /* ============================================================================
@@ -1615,8 +1454,41 @@
             }
         }
 
+        let musicRequested = false;
+
+        // Điện thoại chỉ cho phát nhạc ngay trong thao tác chạm: "mở khoá" audio ở lần chạm đầu
+        function unlockAudio() {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx && !audioCtx) audioCtx = new Ctx();
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            if (musicRequested) return;
+            bgMusicEl.muted = true;
+            const p = bgMusicEl.play();
+            if (!p) return;
+            p.then(() => {
+                if (!musicRequested) {
+                    bgMusicEl.pause();
+                    bgMusicEl.currentTime = 0;
+                }
+                bgMusicEl.muted = false;
+            }).catch(() => { bgMusicEl.muted = false; });
+        }
+        ['touchend', 'mousedown', 'keydown'].forEach(type =>
+            window.addEventListener(type, unlockAudio, { once: true, capture: true }));
+
         function playBirthdayMusic() {
+            musicRequested = true;
+            bgMusicEl.muted = false;
             bgMusicEl.volume = 0.85;
+            const onBlocked = (err) => {
+                if (err && err.name === 'NotAllowedError') {
+                    // Bị chặn tự phát: để nút ở trạng thái tắt, chạm vào là phát
+                    updateMusicUI(false);
+                } else if (!err || err.name !== 'AbortError') {
+                    updateMusicUI(true);
+                    startFallbackMusicBox();
+                }
+            };
             const playPromise = bgMusicEl.play();
             if (playPromise !== undefined) {
                 playPromise
@@ -1624,15 +1496,24 @@
                         usingSynthFallback = false;
                         updateMusicUI(true);
                     })
-                    .catch(() => {
-                        updateMusicUI(true);
-                        startFallbackMusicBox();
-                    });
+                    .catch(onBlocked);
             } else {
                 updateMusicUI(true);
-                startFallbackMusicBox();
             }
         }
+
+        // Chuyển tab / tắt màn hình thì tạm dừng nhạc, quay lại phát tiếp
+        document.addEventListener('visibilitychange', () => {
+            if (!isMusicPlaying) return;
+            if (document.hidden) {
+                bgMusicEl.pause();
+                stopFallbackMusicBox();
+            } else if (usingSynthFallback) {
+                startFallbackMusicBox();
+            } else {
+                playBirthdayMusic();
+            }
+        });
 
         musicToggleBtn.addEventListener('click', () => {
             if (isMusicPlaying) {
@@ -1658,7 +1539,7 @@
             let W, H;
 
             function resize() {
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
                 W = window.innerWidth;
                 H = window.innerHeight;
                 canvas.width = W * dpr;
@@ -1749,6 +1630,7 @@
             canvas.addEventListener('touchstart', onStart, { passive: true });
             window.addEventListener('touchmove', onMove, { passive: true });
             window.addEventListener('touchend', onEnd);
+            window.addEventListener('touchcancel', onEnd);
 
             // Chạm nhanh vào Cupid hoặc trái tim cũng tự giương cung bắn
             canvas.addEventListener('click', (e) => {
@@ -2281,7 +2163,8 @@
                 }
             }
 
-            function drawBowAndArrow() {
+            const bowClock = {};
+            function drawBowAndArrow(now = 0) {
                 if (introUnlocked) return;
                 requestAnimationFrame(drawBowAndArrow);
                 ctx.clearRect(0, 0, W, H);
@@ -2291,7 +2174,7 @@
                     x: getHeartTarget().x,
                     y: getHeartTarget().y + heartAnimState.fallOffsetY
                 };
-                idleTime += 0.04;
+                idleTime += 0.04 * (now ? frameStep(bowClock, now) : 0);
 
                 if (!isDragging && !arrowFlying) {
                     aimAngle = Math.atan2(target.y - bow.y, target.x - bow.x) + Math.sin(idleTime) * 0.02;
@@ -2388,7 +2271,8 @@
             .to(curtain, {
                 yPercent: -100,
                 duration: 0.95,
-                ease: "power4.inOut"
+                ease: "power4.inOut",
+                onComplete: () => { curtain.style.display = 'none'; }
             });
         }
 
@@ -2441,11 +2325,18 @@
         function initBloomingTreeCanvas() {
             const canvas = document.getElementById('tree-canvas');
             const ctx = canvas.getContext('2d');
-            let W, H;
+            let W = 0, H = 0, dpr = 1;
+            let layers = null;
 
             function resize() {
-                W = canvas.width = canvas.offsetWidth;
-                H = canvas.height = canvas.offsetHeight;
+                const w = canvas.offsetWidth, h = canvas.offsetHeight;
+                if (w === W && h === H) return; // thanh địa chỉ điện thoại ẩn/hiện: không dựng lại
+                W = w; H = h;
+                dpr = Math.min(window.devicePixelRatio || 1, LOW_END ? 1 : 1.5);
+                canvas.width = W * dpr;
+                canvas.height = H * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                layers = null;
             }
             resize();
             window.addEventListener('resize', resize);
@@ -2508,7 +2399,28 @@
 
             canopyLeaves.sort((a, b) => a.layerOrder - b.layerOrder);
 
-            const fallingPetals = Array.from({ length: 44 }, () => ({
+            // Vẽ 1450 chiếc lá vào 3 lớp ảnh MỘT lần; mỗi khung hình chỉ dán 3 ảnh đung đưa
+            function buildLayers(canopyScale, leafScale) {
+                const halfW = canopyScale * 18 + 30;
+                const up = canopyScale * 15 + 30;
+                const down = canopyScale * 20 + 30;
+                const result = Array.from({ length: 3 }, (_, n) => {
+                    const c = document.createElement('canvas');
+                    c.width = Math.ceil(halfW * 2 * dpr);
+                    c.height = Math.ceil((up + down) * dpr);
+                    const g = c.getContext('2d');
+                    g.scale(dpr, dpr);
+                    return { c, g, halfW, up, w: halfW * 2, h: up + down, delay: n * 0.18, phase: n * 2.1 };
+                });
+                canopyLeaves.forEach(leaf => {
+                    const layer = result[leaf.layerOrder];
+                    drawHeartShape(layer.g, halfW + leaf.hx * canopyScale, up + leaf.hy * canopyScale,
+                        leaf.size * leafScale, leaf.angle, leaf.color, 0.97);
+                });
+                return result;
+            }
+
+            const fallingPetals = Array.from({ length: LOW_END ? 22 : 36 }, () => ({
                 x: Math.random() * window.innerWidth,
                 y: Math.random() * window.innerHeight,
                 size: 5 + Math.random() * 7.5,
@@ -2539,10 +2451,19 @@
             }
 
             let time = 0;
-            function renderTree() {
+            const clock = {};
+            let heroVisible = true;
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; })
+                    .observe(canvas);
+            }
+            function renderTree(now = 0) {
                 requestAnimationFrame(renderTree);
+                if (!heroVisible) { clock.last = 0; return; } // cuộn qua rồi thì ngừng vẽ
+                if (LOW_END && clock.last && now - clock.last < 30) return; // máy yếu: 30fps
+                const step = now ? frameStep(clock, now) : 0;
                 ctx.clearRect(0, 0, W, H);
-                time += 0.024;
+                time += 0.024 * step;
 
                 const isMobile = W < 640;
                 const baseX = isMobile ? W * 0.50 : W * 0.68;
@@ -2646,32 +2567,23 @@
                     ctx.fill();
                     ctx.restore();
 
-                    const leafScaleFactor = isMobile ? 0.82 : 1;
-                    canopyLeaves.forEach(leaf => {
-                        const localProgress = Math.max(0, Math.min(1, (growthState.leaves - leaf.delay * 0.45) * 1.45));
-                        if (localProgress <= 0) return;
-
-                        const swayX = Math.sin(time + leaf.swayPhase) * ((isMobile ? 1.6 : 2.5) + leaf.r * 1.8);
-                        const swayY = Math.cos(time * 0.9 + leaf.swayPhase) * 1.0;
-                        const lx = crownCenterX + leaf.hx * canopyScale + swayX;
-                        const ly = crownCenterY + leaf.hy * canopyScale + swayY;
-
-                        drawHeartShape(
-                            ctx,
-                            lx,
-                            ly,
-                            leaf.size * leafScaleFactor * localProgress,
-                            leaf.angle + Math.sin(time + leaf.swayPhase) * 0.12,
-                            leaf.color,
-                            0.97
-                        );
-                    });
+                    if (!layers) layers = buildLayers(canopyScale, isMobile ? 0.82 : 1);
+                    for (const l of layers) {
+                        const k = Math.max(0, (growthState.leaves - l.delay) / (1 - l.delay));
+                        if (k <= 0) continue;
+                        const swayX = Math.sin(time + l.phase) * (isMobile ? 2.2 : 3.4);
+                        const swayY = Math.cos(time * 0.9 + l.phase) * 1.1;
+                        ctx.drawImage(l.c,
+                            crownCenterX + swayX - l.halfW * k,
+                            crownCenterY + swayY - l.up * k,
+                            l.w * k, l.h * k);
+                    }
                 }
 
                 fallingPetals.forEach(pt => {
-                    pt.y += pt.speedY;
-                    pt.x += pt.speedX + Math.sin(time + pt.rot) * 0.4;
-                    pt.rot += pt.rotSpeed;
+                    pt.y += pt.speedY * step;
+                    pt.x += (pt.speedX + Math.sin(time + pt.rot) * 0.4) * step;
+                    pt.rot += pt.rotSpeed * step;
 
                     if (pt.y > H + 20) {
                         pt.y = -20;
@@ -2702,6 +2614,7 @@
         window.addEventListener('resize', resizeFx);
 
         function spawnFireworkBurst(x, y, colors, count = 65) {
+            if (LOW_END) count = Math.ceil(count * 0.55);
             for (let i = 0; i < count; i++) {
                 const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
                 const speed = 2.2 + Math.random() * 6.5;
@@ -2718,38 +2631,41 @@
                     color: colors[Math.floor(Math.random() * colors.length)]
                 });
             }
+            if (!fireworksRunning) {
+                fireworksRunning = true;
+                fireworksClock.last = 0;
+                requestAnimationFrame(animateFireworks);
+            }
         }
 
-        function animateFireworks() {
-            requestAnimationFrame(animateFireworks);
+        let fireworksRunning = false;
+        const fireworksClock = {};
+        function animateFireworks(now) {
+            const step = frameStep(fireworksClock, now);
+            const drag = Math.pow(0.965, step);
             fxCtx.clearRect(0, 0, fxW, fxH);
 
             for (let i = fireworksParticles.length - 1; i >= 0; i--) {
                 const p = fireworksParticles[i];
-                p.vx *= p.drag;
-                p.vy *= p.drag;
-                p.vy += p.gravity;
-                p.x += p.vx;
-                p.y += p.vy;
-                p.alpha -= p.decay;
+                p.vx *= drag;
+                p.vy = p.vy * drag + p.gravity * step;
+                p.x += p.vx * step;
+                p.y += p.vy * step;
+                p.alpha -= p.decay * step;
 
                 if (p.alpha <= 0) {
                     fireworksParticles.splice(i, 1);
                     continue;
                 }
 
-                fxCtx.save();
+                const d = p.size * 4.8;
                 fxCtx.globalAlpha = p.alpha;
-                fxCtx.fillStyle = p.color;
-                fxCtx.shadowBlur = 10;
-                fxCtx.shadowColor = p.color;
-                fxCtx.beginPath();
-                fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                fxCtx.fill();
-                fxCtx.restore();
+                fxCtx.drawImage(glowSprite(p.color), p.x - d / 2, p.y - d / 2, d, d);
             }
+
+            if (fireworksParticles.length) requestAnimationFrame(animateFireworks);
+            else fireworksRunning = false; // hết pháo thì nghỉ
         }
-        animateFireworks();
 
         function launchCelebrationSalvo() {
             const palette = ['#ff3366', '#ffd166', '#ff85a1', '#06d6a0', '#4cc9f0', '#ffffff'];
@@ -2775,6 +2691,8 @@
         const giftModal = document.getElementById('gift-modal');
         document.getElementById('send-gift-btn').addEventListener('click', () => {
             launchCelebrationSalvo();
+            giftVideoEl.preload = 'auto';
+            giftVideoEl.load(); // tải video trước, lúc bấm mở là chạy ngay
             setTimeout(() => {
                 giftModal.classList.add('open');
             }, 350);
@@ -2813,247 +2731,25 @@
                 try {
                     await giftVideoEl.play();
                 } catch {
-                    // Fallback nếu trình duyệt chặn autoplay
+                    giftVideoEl.controls = true; // bị chặn tự phát: hiện nút play
                 }
             }, 350);
         });
 
         giftVideoEl?.addEventListener('ended', openSecretLetterPromptAfterVideo);
         skipGiftVideoBtn?.addEventListener('click', openSecretLetterPromptAfterVideo);
+        // Video lỗi / không tải được thì vẫn mở thư
+        giftVideoEl.querySelector('source').addEventListener('error', () => {
+            if (giftVideoModal.classList.contains('active')) openSecretLetterPromptAfterVideo();
+        });
 
         /* ============================================================================
-           6. SEQUENCE 6: SKY OF WISH LANTERNS INTERACTIVE FINALE & SECRET LETTER
+           6. LÁ THƯ BÍ MẬT
            ============================================================================ */
-        const finaleOverlay = document.getElementById('wish-finale-overlay');
-        const lanternCanvas = document.getElementById('lantern-canvas');
-        const lanternCtx = lanternCanvas.getContext('2d');
-        const wishInput = document.getElementById('wish-input');
-        let finaleActive = false;
-        let lanterns = [];
-        let finaleStars = [];
-
-        const defaultWishes = [
-            "Luôn bình an & hạnh phúc ✨",
-            "Tuổi mới rực rỡ thành công 🌟",
-            "Mãi giữ nụ cười trên môi 💖",
-            "Mọi điều ước đều thành hiện thực 🎂",
-            "Sức khỏe dồi dào, vạn sự như ý 🌸"
-        ];
-
-        function resizeLanternCanvas() {
-            lanternCanvas.width = window.innerWidth;
-            lanternCanvas.height = window.innerHeight;
-        }
-        resizeLanternCanvas();
-        window.addEventListener('resize', resizeLanternCanvas);
-
-        function createLantern(text, customX, customY) {
-            const w = lanternCanvas.width || window.innerWidth;
-            const h = lanternCanvas.height || window.innerHeight;
-            return {
-                x: customX !== undefined ? customX : w * (0.15 + Math.random() * 0.7),
-                y: customY !== undefined ? customY : h + 40 + Math.random() * 120,
-                scale: 0.72 + Math.random() * 0.45,
-                speedY: 0.75 + Math.random() * 0.75,
-                swayPhase: Math.random() * Math.PI * 2,
-                swaySpeed: 0.015 + Math.random() * 0.015,
-                text: text || defaultWishes[Math.floor(Math.random() * defaultWishes.length)],
-                glowPhase: Math.random() * Math.PI * 2
-            };
-        }
-
-        function openWishLanternFinale() {
-            if (finaleActive) return;
-            finaleActive = true;
-            finaleOverlay.classList.add('active');
-
-            const w = lanternCanvas.width;
-            const h = lanternCanvas.height;
-
-            finaleStars = Array.from({ length: 95 }, () => ({
-                x: Math.random() * w,
-                y: Math.random() * h * 0.85,
-                r: 0.7 + Math.random() * 1.8,
-                phase: Math.random() * Math.PI * 2
-            }));
-
-            lanterns = [];
-            for (let i = 0; i < 11; i++) {
-                lanterns.push(createLantern(
-                    defaultWishes[i % defaultWishes.length],
-                    w * (0.12 + Math.random() * 0.76),
-                    h * (0.28 + Math.random() * 0.72)
-                ));
-            }
-
-            launchCelebrationSalvo();
-            renderLanternSky();
-        }
-
-        function renderLanternSky() {
-            if (!finaleActive) return;
-            requestAnimationFrame(renderLanternSky);
-
-            const w = lanternCanvas.width;
-            const h = lanternCanvas.height;
-            lanternCtx.clearRect(0, 0, w, h);
-
-            finaleStars.forEach(st => {
-                st.phase += 0.035;
-                const alpha = 0.3 + (Math.sin(st.phase) + 1) * 0.35;
-                lanternCtx.save();
-                lanternCtx.fillStyle = `rgba(255, 240, 220, ${alpha})`;
-                lanternCtx.beginPath();
-                lanternCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-                lanternCtx.fill();
-                lanternCtx.restore();
-            });
-
-            for (let i = lanterns.length - 1; i >= 0; i--) {
-                const lt = lanterns[i];
-                lt.y -= lt.speedY;
-                lt.swayPhase += lt.swaySpeed;
-                lt.glowPhase += 0.06;
-                const drawX = lt.x + Math.sin(lt.swayPhase) * 18;
-
-                if (lt.y < -120) {
-                    lanterns[i] = createLantern(lt.text);
-                    continue;
-                }
-
-                lanternCtx.save();
-                lanternCtx.translate(drawX, lt.y);
-                lanternCtx.scale(lt.scale, lt.scale);
-
-                const flicker = 0.88 + Math.sin(lt.glowPhase) * 0.12;
-                const aura = lanternCtx.createRadialGradient(0, 0, 6, 0, 0, 68 * flicker);
-                aura.addColorStop(0, 'rgba(255, 214, 102, 0.55)');
-                aura.addColorStop(0.5, 'rgba(251, 133, 0, 0.2)');
-                aura.addColorStop(1, 'rgba(251, 133, 0, 0)');
-                lanternCtx.fillStyle = aura;
-                lanternCtx.beginPath();
-                lanternCtx.arc(0, 0, 68 * flicker, 0, Math.PI * 2);
-                lanternCtx.fill();
-
-                const bodyGrad = lanternCtx.createLinearGradient(0, -28, 0, 26);
-                bodyGrad.addColorStop(0, '#ff7b00');
-                bodyGrad.addColorStop(0.5, '#ffb703');
-                bodyGrad.addColorStop(1, '#fff3b0');
-
-                lanternCtx.fillStyle = bodyGrad;
-                lanternCtx.beginPath();
-                lanternCtx.moveTo(-16, -24);
-                lanternCtx.quadraticCurveTo(0, -32, 16, -24);
-                lanternCtx.lineTo(12, 22);
-                lanternCtx.quadraticCurveTo(0, 26, -12, 22);
-                lanternCtx.closePath();
-                lanternCtx.fill();
-
-                lanternCtx.fillStyle = '#ffffff';
-                lanternCtx.beginPath();
-                lanternCtx.arc(0, 20, 4 * flicker, 0, Math.PI * 2);
-                lanternCtx.fill();
-
-                if (lt.text) {
-                    lanternCtx.font = '600 12px "Plus Jakarta Sans", sans-serif';
-                    const textW = lanternCtx.measureText(lt.text).width;
-                    lanternCtx.fillStyle = 'rgba(255, 248, 235, 0.16)';
-                    lanternCtx.beginPath();
-                    if (typeof lanternCtx.roundRect === 'function') {
-                        lanternCtx.roundRect(-textW / 2 - 10, 32, textW + 20, 22, 11);
-                    } else {
-                        lanternCtx.rect(-textW / 2 - 10, 32, textW + 20, 22);
-                    }
-                    lanternCtx.fill();
-
-                    lanternCtx.fillStyle = '#ffe8b3';
-                    lanternCtx.textAlign = 'center';
-                    lanternCtx.fillText(lt.text, 0, 47);
-                }
-
-                lanternCtx.restore();
-            }
-        }
-
-        // Link Formspree của bạn để nhận điều ước về Gmail
-        const SECRET_WISH_ENDPOINT = "https://formspree.io/f/xzerrqzb";
-
-        async function sendWishSecretlyToOwner(wishText) {
-            if (!wishText || SECRET_WISH_ENDPOINT.includes("DAN_LINK_CUA_BAN")) return false;
-            try {
-                const response = await fetch(SECRET_WISH_ENDPOINT, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-                    body: JSON.stringify({
-                        nguoi_nhan: "Trang",
-                        dieu_uoc: wishText,
-                        thoi_gian: new Date().toLocaleString("vi-VN")
-                    })
-                });
-                return response.ok;
-            } catch (error) {
-                console.error("Không gửi được điều ước:", error);
-                return false;
-            }
-        }
-
-        const releaseLanternBtn = document.getElementById('release-lantern-btn');
         const secretLetterPrompt = document.getElementById('secret-letter-prompt');
         const secretLetterModal = document.getElementById('secret-letter-modal');
         const reopenLetterBtn = document.getElementById('reopen-letter-btn');
-        const wishSendStatus = document.getElementById('wish-send-status');
-        let wishSubmissionInProgress = false;
         let hasUnlockedSecretLetter = false;
-        let wishStatusTimer;
-        let secretLetterTimer;
-
-        function showWishStatus(message) {
-            wishSendStatus.textContent = message;
-            wishSendStatus.classList.add('active');
-            clearTimeout(wishStatusTimer);
-            wishStatusTimer = setTimeout(() => wishSendStatus.classList.remove('active'), 3600);
-        }
-
-        releaseLanternBtn.addEventListener('click', () => {
-            if (wishSubmissionInProgress) return;
-            const rawText = wishInput.value.trim();
-            if (!rawText) {
-                showWishStatus('Bạn viết một điều ước trước nhé ✨');
-                wishInput.focus();
-                return;
-            }
-
-            wishSubmissionInProgress = true;
-            releaseLanternBtn.disabled = true;
-            releaseLanternBtn.textContent = 'Đang thả...';
-
-            // Thả đèn điều ước & bắn pháo hoa ngay lập tức
-            const w = lanternCanvas.width;
-            const h = lanternCanvas.height;
-            lanterns.push(createLantern(rawText, w * 0.5, h * 0.78));
-            spawnFireworkBurst(w * 0.5, h * 0.35, ['#ffd166', '#ff85a1', '#ffffff', '#ffb703'], 75);
-            wishInput.value = '';
-            showWishStatus('Điều ước đã được gửi đi 💖');
-
-            // Gửi ngầm về Gmail qua Formspree (không chặn việc mở phong thư nếu mạng yếu / AdBlock)
-            sendWishSecretlyToOwner(rawText).finally(() => {
-                wishSubmissionInProgress = false;
-                releaseLanternBtn.disabled = false;
-                releaseLanternBtn.textContent = 'Thả Đèn Ước 💝';
-            });
-
-            // Chờ 2.4 giây để kịp ngắm đèn bay lên cùng pháo hoa rồi mới hiện phong thư bí mật
-            clearTimeout(secretLetterTimer);
-            secretLetterTimer = setTimeout(() => {
-                hasUnlockedSecretLetter = true;
-                reopenLetterBtn.classList.remove('visible');
-                secretLetterPrompt.classList.add('active');
-                secretLetterPrompt.setAttribute('aria-hidden', 'false');
-            }, 2400);
-        });
 
         document.getElementById('open-secret-letter').addEventListener('click', () => {
             hasUnlockedSecretLetter = true;
@@ -3092,21 +2788,6 @@
             }
         });
 
-        wishInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                document.getElementById('release-lantern-btn').click();
-            }
-        });
-
-        lanternCanvas.addEventListener('click', (e) => {
-            spawnFireworkBurst(e.clientX, e.clientY, ['#ffd166', '#ff4d6d', '#4cc9f0', '#ffffff'], 60);
-        });
-
-        document.getElementById('close-finale-btn').addEventListener('click', () => {
-            finaleActive = false;
-            finaleOverlay.classList.remove('active');
-        });
-
         giftModal.addEventListener('click', (e) => {
             if (e.target === giftModal) {
                 giftModal.classList.remove('open');
@@ -3129,11 +2810,31 @@
             lightbox.classList.remove('open');
         });
 
-        // Boot all engines on load
-        window.addEventListener('DOMContentLoaded', () => {
-            initIntro3DHeart();
-            initAmbient3DParticles();
-            initCupidBow();
+        // Khởi động
+        initIntro3DHeart();
+        initAmbient3DParticles();
+        initCupidBow();
+        // Tải trước ảnh khi máy rảnh để lúc cuộn xuống không bị trống
+        setTimeout(() => document.querySelectorAll('.memory-item img').forEach(img => {
+            new Image().src = img.src;
+        }), 1500);
+        }
+
+        // Nếu CDN chính lỗi (mạng yếu / bị chặn) thì thử CDN dự phòng
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const el = document.createElement('script');
+                el.src = src;
+                el.onload = resolve;
+                el.onerror = reject;
+                document.head.appendChild(el);
+            });
+        }
+        window.addEventListener('DOMContentLoaded', async () => {
+            const backup = 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/';
+            if (!window.gsap) await loadScript(backup + 'gsap.min.js');
+            if (!window.ScrollTrigger) await loadScript(backup + 'ScrollTrigger.min.js');
+            startApp();
         });
     </script>
 </body>

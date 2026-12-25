@@ -1241,7 +1241,7 @@
                 Chúc bạn một ngày thật nhiều niềm vui, nhiều tiếng cười và mọi điều tốt đẹp nhất!
             </p>
             <div class="gift-tag-pill">✦ HAPPY BIRTHDAY TO YOU ✦</div>
-            <button class="claim-wish-btn" id="claim-wish-btn">Viết Điều Ước ✨</button>
+            <button class="claim-wish-btn" id="claim-wish-btn">Mở Thư Bí Mật 💌</button>
         </div>
     </div>
 
@@ -1257,7 +1257,7 @@
         </div>
 
         <div class="finale-controls">
-            <input type="text" class="wish-input" id="wish-input" maxlength="42" placeholder="Nhập điều ước tuổi mới của bạn...">
+            <input type="text" class="wish-input" id="wish-input" maxlength="42" placeholder="Viết điều ước tuổi mới của bạn...">
             <button class="release-lantern-btn" id="release-lantern-btn">Thả Đèn Ước 💝</button>
         </div>
     </div>
@@ -2049,7 +2049,6 @@
 
                 ctx.restore();
 
-                // 9. Vẽ cây cung gỗ cong kiểu Cupid (cùng dây cung co giãn theo pullDist)
                 // 9. Vẽ cây cung gỗ cong kiểu Cupid (cùng dây cung co giãn theo clampedPull)
                 ctx.save();
                 ctx.rotate(restAngle);
@@ -2715,7 +2714,10 @@
             launchCelebrationSalvo();
             setTimeout(() => {
                 giftModal.classList.remove('open');
-                openWishLanternFinale();
+                hasUnlockedSecretLetter = true;
+                reopenLetterBtn.classList.remove('visible');
+                secretLetterPrompt.classList.add('active');
+                secretLetterPrompt.setAttribute('aria-hidden', 'false');
             }, 420);
         });
 

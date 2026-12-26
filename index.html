@@ -546,6 +546,26 @@
             margin-top: 10px;
         }
 
+        /* Lời chúc xếp hình trái tim */
+        .heart-text { position: relative; width: 100%; max-width: 560px; margin: 0 auto; }
+        .heart-text span {
+            position: absolute;
+            white-space: nowrap;
+            text-align: center;
+            line-height: 1.35;
+        }
+        .heart-text .filler { color: #e8536a; }
+        .letter-body.shaped p {   /* giữ chữ gốc cho trình đọc màn hình */
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+        @media (max-width: 640px) {
+            .letter-card { padding-left: 14px; padding-right: 14px; }
+        }
+
         .letter-signature {
             font-family: 'Dancing Script', cursive;
             font-style: italic;
@@ -2960,7 +2980,112 @@
             if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') stepPhoto(-1);
         });
 
+        /* ===== LỜI CHÚC HÌNH TRÁI TIM =====
+           Chữ lấy từ các thẻ <p> trong .letter-body, cứ sửa ở đó là trái tim tự xếp lại. */
+        function initHeartText() {
+            const body = document.querySelector('.letter-body');
+            const words = [...body.querySelectorAll('p')]
+                .map(p => p.textContent.trim()).join(' ♥ ').split(/\s+/);
+            const box = document.createElement('div');
+            box.className = 'heart-text';
+            box.setAttribute('aria-hidden', 'true');
+            body.appendChild(box);
+            const meter = document.createElement('canvas').getContext('2d');
+            let lastWidth = 0;
+
+            // Đường viền trái tim (rộng 32, đỉnh y = -12, mũi y = 17)
+            const outline = Array.from({ length: 360 }, (_, i) => {
+                const t = i / 360 * Math.PI * 2;
+                return [16 * Math.pow(Math.sin(t), 3),
+                        -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))];
+            });
+            // Các đoạn nằm trong tim trên một dòng ngang (đỉnh tim có 2 đoạn)
+            function segments(y) {
+                const xs = [];
+                outline.forEach(([x1, y1], i) => {
+                    const [x2, y2] = outline[(i + 1) % outline.length];
+                    if ((y1 <= y) !== (y2 <= y)) xs.push(x1 + (y - y1) * (x2 - x1) / (y2 - y1));
+                });
+                xs.sort((a, b) => a - b);
+                const found = [];
+                for (let i = 0; i + 1 < xs.length; i += 2) found.push([xs[i], xs[i + 1]]);
+                return found;
+            }
+
+            function arrange(size, width, family) {
+                meter.font = `${size}px ${family}`;
+                const unit = width / 32;
+                const lineH = size * 1.35;
+                const rows = Math.floor(29 * unit / lineH);
+                const space = meter.measureText(' ').width;
+                const out = [];
+                let next = 0;
+                for (let r = 0; r < rows; r++) {
+                    const y = -11.8 + (r + 0.5) * (28 / rows);
+                    for (const [a, b] of segments(y)) {
+                        const room = (b - a) * unit;
+                        let line = '', filler = false;
+                        while (next < words.length) {
+                            const test = line ? `${line} ${words[next]}` : words[next];
+                            if (meter.measureText(test).width > room) break;
+                            line = test;
+                            next++;
+                        }
+                        if (!line) { // chỗ quá hẹp hoặc hết chữ: lấp bằng tim nhỏ
+                            const n = Math.max(1, Math.floor(room / (meter.measureText('♥').width + space)));
+                            line = Array(n).fill('♥').join(' ');
+                            filler = true;
+                        }
+                        out.push({ line, filler, left: width / 2 + a * unit, top: r * lineH, room,
+                                   natural: meter.measureText(line).width });
+                    }
+                }
+                return { out, done: next === words.length, height: rows * lineH };
+            }
+
+            function render() {
+                const width = box.clientWidth;
+                if (!width) return;
+                lastWidth = width;
+                const family = getComputedStyle(body).fontFamily;
+                // Cỡ chữ lớn nhất (tối đa 18px) mà vẫn đủ chỗ
+                let size = 18;
+                while (size > 9 && !arrange(size, width, family).done) size -= 0.25;
+                // Thu trái tim lại vừa khít lượng chữ để luôn thấy rõ hình
+                let heartW = width, best = arrange(size, width, family);
+                for (let w = width - 4; w > width * 0.5; w -= 4) {
+                    const attempt = arrange(size, w, family);
+                    if (attempt.done) { best = attempt; heartW = w; }
+                }
+                if (!best.done) { body.classList.remove('shaped'); box.textContent = ''; return; }
+                box.textContent = '';
+                box.style.height = `${best.height}px`;
+                box.style.fontSize = `${size}px`;
+                for (const item of best.out) {
+                    const span = document.createElement('span');
+                    span.textContent = item.line;
+                    if (item.filler) span.className = 'filler';
+                    span.style.cssText = `left:${item.left + (width - heartW) / 2}px;top:${item.top}px;width:${item.room}px`;
+                    const gaps = item.line.split(' ').length - 1;
+                    // Giãn khoảng cách để mép chữ ôm sát viền tim
+                    if (gaps) span.style.wordSpacing = `${Math.min(size * 0.55, (item.room - item.natural) / gaps)}px`;
+                    box.appendChild(span);
+                }
+                body.classList.add('shaped');
+                ScrollTrigger.refresh();
+            }
+
+            render();
+            document.fonts?.ready.then(render);
+            document.fonts?.load(`16px ${getComputedStyle(body).fontFamily}`, 'ắệữ').then(render);
+            // Vẽ lại khi khung hiện ra hoặc đổi độ rộng (xoay điện thoại)
+            new ResizeObserver(() => {
+                if (box.clientWidth !== lastWidth) requestAnimationFrame(render);
+            }).observe(box);
+        }
+
         // Khởi động
+        initHeartText();
         initIntro3DHeart();
         initAmbient3DParticles();
         initCupidBow();
